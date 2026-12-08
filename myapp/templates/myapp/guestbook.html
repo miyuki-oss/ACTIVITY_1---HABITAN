@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guestbook</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 720px;
+            margin: 40px auto;
+            padding: 0 20px;
+            color: #1f2937;
+        }
+        form, .entry {
+            padding: 20px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 4px;
+            background: #1d4ed8;
+            color: white;
+            cursor: pointer;
+        }
+        .errorlist { color: #b91c1c; }
+        .entry-message { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Guestbook</h1>
+    <p>Leave a message for the guestbook.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sign Guestbook</button>
+    </form>
+
+    <h2>Guestbook Entries</h2>
+    {% for entry in entries %}
+        <article class="entry">
+            <h3>{{ entry.name }}</h3>
+            <p class="entry-message">{{ entry.message }}</p>
+        </article>
+    {% empty %}
+        <p>No entries yet. Be the first to sign!</p>
+    {% endfor %}
+</body>
+</html>
