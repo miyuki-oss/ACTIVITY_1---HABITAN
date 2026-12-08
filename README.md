@@ -24,3 +24,6 @@ python manage.py test myapp
 The optional SMS test page is at `/test-sms/`. Set `TEXTBEE_API_KEY` and
 `TEXTBEE_DEVICE_ID` in the environment before using it. Do not commit credentials,
 local environment files, virtual environments, or the local SQLite database.
+
+
+DISCLAIMER ON AI USE: COPILOT WAS ONLY USED FOR GIT UPLOAD AND README SCRIPT
